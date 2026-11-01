@@ -148,6 +148,17 @@ functional-system-fedora:
     IMAGE: fedora
     MAKE_CHECK_ARGS: check-functional
 
+virtio-villain:
+  extends: .native_test_job_template
+  needs:
+    - job: build-system-opensuse
+      artifacts: true
+  variables:
+    IMAGE: opensuse-leap
+    QEMU_TEST_VIRTIO_VILLAIN_ACCEL: tcg
+    MAKE_CHECK_ARGS: check-virtio-villain
+  allow_failure: true
+
 crash-test-fedora:
   extends: .native_test_job_template
   needs:

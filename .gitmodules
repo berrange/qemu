@@ -51,3 +51,6 @@
 [submodule "roms/hexagonMVM"]
 	path = roms/hexagonMVM
 	url = https://gitlab.com/qemu-project/hexagonMVM.git
+[submodule "tests/virtio-villain"]
+	path = tests/virtio-villain
+	url = https://github.com/weltling/virtio-villain.git
