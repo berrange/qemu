@@ -49,9 +49,26 @@ if host_os == 'linux' and not meson.is_cross_build() and \
            suite: ['virtio-villain-optional'], timeout: 90)
     endforeach
 
+    message('virtio-villain tests registered')
   else
     message('virtio-villain requires make, strip, cpio and gzip')
   endif
+else
+    message('virtio-villain requires native linux build on x86_64/aarch64 ' +
+            'with native system emulator enabled')
+    if host_os != 'linux'
+        message('not linux')
+    endif
+    if meson.is_cross_build()
+        message('cross build')
+    endif
+    if not (cpu in ['x86_64', 'aarch64'])
+        message('not cpu')
+    else
+        if not emulators.has_key('qemu-system-' + cpu)
+            message('not emu')
+        endif
+    endif
 endif
 
 
